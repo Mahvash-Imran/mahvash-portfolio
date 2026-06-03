@@ -1,0 +1,7 @@
+.App {
+  padding-bottom: 22px;
+}
+
+main > section:last-of-type {
+  margin-bottom: 0;
+}

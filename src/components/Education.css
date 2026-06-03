@@ -1,0 +1,159 @@
+.edu-section { background: var(--bg2); }
+.section-subheader {
+  margin: 56px 0 24px;
+}
+
+/* Education cards */
+.edu-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 0;
+}
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  gap: 20px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.edu-card:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+}
+.edu-num {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 48px;
+  transition: color 0.2s;
+}
+.edu-card:hover .edu-num {
+  color: var(--accent-hover);
+}
+.edu-content { display: flex; flex-direction: column; gap: 6px; }
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+}
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.edu-institution {
+  font-size: 0.85rem;
+  color: var(--text2);
+}
+.edu-detail {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text3);
+}
+.edu-courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Certifications */
+.certs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cert-color);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: border-color 0.3s, transform 0.3s, background 0.3s;
+  cursor: default;
+}
+.cert-card:hover {
+  background: var(--surface2);
+  transform: translateX(6px);
+}
+.cert-icon {
+  color: var(--cert-color);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.cert-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.cert-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text3);
+}
+
+/* Achievements */
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.ach-card {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--tab-active);
+  transition: background 0.15s;
+}
+
+.ach-card:hover {
+  background: var(--bg3);
+}
+
+.ach-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text3);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.ach-title {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 6px;
+}
+
+.ach-detail {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text2);
+}
+
+@media (max-width: 640px) {
+  .ach-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .edu-cards { grid-template-columns: 1fr; }
+}

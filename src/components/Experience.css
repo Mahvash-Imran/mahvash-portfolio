@@ -1,0 +1,225 @@
+.exp-section {
+  background: var(--bg2);
+}
+
+.exp-workspace {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) 1fr;
+  border: 1px solid var(--border);
+  min-height: 380px;
+  background: var(--tab-active);
+}
+
+/* Sidebar — company tabs */
+.exp-sidebar {
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-sidebar-title {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.exp-tab-list {
+  list-style: none;
+  padding: 8px 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.exp-tab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text2);
+  transition: background 0.12s, color 0.12s;
+}
+
+.exp-tab-marker {
+  width: 2px;
+  align-self: stretch;
+  min-height: 36px;
+  background: transparent;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+
+.exp-tab-label {
+  padding: 8px 14px 8px 12px;
+  line-height: 1.35;
+  flex: 1;
+}
+
+.exp-tab:hover {
+  color: var(--text);
+  background: var(--bg3);
+}
+
+.exp-tab.active {
+  color: var(--text);
+  background: var(--tab-active);
+}
+
+.exp-tab.active .exp-tab-marker {
+  background: var(--accent);
+}
+
+/* Editor panel */
+.exp-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.exp-panel-tabbar {
+  display: flex;
+  background: var(--tab-bg);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.exp-file-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--tab-active);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.exp-file-tab.active {
+  border-bottom: 1px solid var(--tab-active);
+  margin-bottom: -1px;
+}
+
+.exp-file-icon {
+  font-size: 10px;
+  color: var(--syn-type);
+}
+
+.exp-panel-body {
+  padding: 20px 0 24px;
+  overflow-x: auto;
+  animation: expPanelIn 0.25s ease;
+}
+
+@keyframes expPanelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.exp-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  padding-right: 20px;
+}
+
+.exp-line-gap {
+  margin-top: 8px;
+}
+
+.line-num {
+  flex-shrink: 0;
+  width: 48px;
+  text-align: right;
+  padding-right: 16px;
+  color: var(--text3);
+  user-select: none;
+  font-size: 12px;
+}
+
+.syn-keyword { color: var(--syn-keyword); }
+.syn-string { color: var(--syn-string); }
+.syn-comment { color: var(--syn-comment); }
+.syn-property { color: var(--syn-property); }
+.syn-text { color: var(--text); }
+
+.exp-bullets {
+  list-style: none;
+}
+
+.exp-bullets .exp-line .syn-text {
+  color: var(--text2);
+}
+
+@media (max-width: 768px) {
+  .exp-workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .exp-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-tab-list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0;
+  }
+
+  .exp-tab-list li {
+    flex-shrink: 0;
+  }
+
+  .exp-tab {
+    flex-direction: column;
+    width: auto;
+  }
+
+  .exp-tab-marker {
+    width: 100%;
+    min-height: 2px;
+    height: 2px;
+  }
+
+  .exp-tab.active .exp-tab-marker {
+    background: var(--accent);
+  }
+
+  .exp-tab-label {
+    padding: 10px 16px;
+    white-space: nowrap;
+  }
+
+  .exp-sidebar-title {
+    display: none;
+  }
+
+  .line-num {
+    width: 36px;
+    padding-right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-panel-body {
+    animation: none;
+  }
+}

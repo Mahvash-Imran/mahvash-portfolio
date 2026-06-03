@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-ui: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+  --font-display: var(--font-ui);
+  --font-body: var(--font-ui);
+  --heading: var(--text);
+  --radius: 0;
+  --radius-sm: 0;
+  --transition: 0.15s ease;
+}
+
+/* VS Code Dark+ */
+[data-theme='dark'] {
+  --bg: #1e1e1e;
+  --bg2: #252526;
+  --bg3: #2d2d30;
+  --surface: #252526;
+  --surface2: #2d2d30;
+  --titlebar: #323233;
+  --tab-bg: #2d2d30;
+  --tab-active: #1e1e1e;
+  --border: #3c3c3c;
+  --border2: #454545;
+  --text: #cccccc;
+  --text2: #9d9d9d;
+  --text3: #858585;
+  --heading: #e8e8e8;
+  --accent: #007acc;
+  --accent-hover: #1a8ad4;
+  --accent-dim: rgba(0, 122, 204, 0.2);
+  --accent-border: #007acc;
+  --btn-on-accent: #ffffff;
+  --syn-keyword: #569cd6;
+  --syn-string: #ce9178;
+  --syn-comment: #6a9955;
+  --syn-function: #dcdcaa;
+  --syn-type: #4ec9b0;
+  --syn-number: #b5cea8;
+  --syn-property: #9cdcfe;
+  --statusbar: #007acc;
+  --statusbar-text: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --selection: #264f78;
+}
+
+/* VS Code Light+ */
+[data-theme='light'] {
+  --bg: #ffffff;
+  --bg2: #f3f3f3;
+  --bg3: #ececec;
+  --surface: #f3f3f3;
+  --surface2: #e8e8e8;
+  --titlebar: #dddddd;
+  --tab-bg: #ececec;
+  --tab-active: #ffffff;
+  --border: #e5e5e5;
+  --border2: #cecece;
+  --text: #333333;
+  --text2: #616161;
+  --text3: #6e6e6e;
+  --heading: #1e1e1e;
+  --accent: #005fb8;
+  --accent-hover: #006fc7;
+  --accent-dim: rgba(0, 95, 184, 0.12);
+  --accent-border: #005fb8;
+  --btn-on-accent: #ffffff;
+  --syn-keyword: #0000ff;
+  --syn-string: #a31515;
+  --syn-comment: #008000;
+  --syn-function: #795e26;
+  --syn-type: #267f99;
+  --syn-number: #098658;
+  --syn-property: #001080;
+  --statusbar: #007acc;
+  --statusbar-text: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.12);
+  --selection: #add6ff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  cursor: default;
+  transition: background 0.2s ease, color 0.2s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-ui);
+  color: var(--heading);
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  text-align: left;
+}
+
+.section {
+  padding: 64px 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-subheader {
+  margin: 48px 0 20px;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--syn-comment);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-ui);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 600;
+  color: var(--heading);
+}
+
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero .hero-reveal {
+  opacity: 0;
+  animation: heroFade 0.5s ease forwards;
+}
+.hero .hero-badge.hero-reveal { animation-delay: 0.04s; }
+.hero .hero-name.hero-reveal { animation-delay: 0.1s; }
+.hero .hero-title.hero-reveal { animation-delay: 0.16s; }
+.hero .hero-bio.hero-reveal { animation-delay: 0.22s; }
+.hero .hero-meta.hero-reveal { animation-delay: 0.28s; }
+.hero .hero-actions.hero-reveal { animation-delay: 0.34s; }
+.hero .hero-stats.hero-reveal { animation-delay: 0.4s; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-reveal,
+  .reveal,
+  .reveal-left {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Shared VS Code UI bits */
+.vscode-btn {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.vscode-btn-primary {
+  background: var(--accent);
+  color: var(--btn-on-accent);
+  border-color: var(--accent);
+}
+.vscode-btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.vscode-btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border-color: var(--border);
+}
+.vscode-btn-secondary:hover {
+  background: var(--bg3);
+  border-color: var(--border2);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text2);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  letter-spacing: 0;
+}

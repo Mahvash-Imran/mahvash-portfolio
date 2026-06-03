@@ -1,0 +1,31 @@
+.statusbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: var(--statusbar);
+  color: var(--statusbar-text);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  z-index: 90;
+}
+
+.statusbar-left,
+.statusbar-right {
+  display: flex;
+  gap: 16px;
+}
+
+.status-item {
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .statusbar-right .status-item:nth-child(2) { display: none; }
+}
