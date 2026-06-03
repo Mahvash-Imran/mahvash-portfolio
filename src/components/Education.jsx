@@ -18,7 +18,7 @@ export default function Education() {
     <section className="section edu-section" id="education" ref={sectionRef}>
       <div className="container">
         <div className="section-header reveal">
-          <span className="section-tag">// education</span>
+          <span className="section-tag">education</span>
           <h2 className="section-title">Academic Journey</h2>
         </div>
 
@@ -44,7 +44,7 @@ export default function Education() {
 
         {/* Certifications */}
         <div className="section-subheader reveal">
-          <span className="section-tag" style={{ marginBottom: 0 }}>// certifications</span>
+          <span className="section-tag" style={{ marginBottom: 0 }}>certifications</span>
         </div>
         <div className="certs-grid reveal">
           {certifications.map((cert, i) => (
@@ -64,7 +64,7 @@ export default function Education() {
 
         {/* Achievements */}
         <div className="section-subheader reveal">
-          <span className="section-tag" style={{ marginBottom: 0 }}>// achievements</span>
+          <span className="section-tag" style={{ marginBottom: 0 }}>achievements</span>
         </div>
         <div className="ach-grid reveal">
           {achievements.map((ach, i) => (

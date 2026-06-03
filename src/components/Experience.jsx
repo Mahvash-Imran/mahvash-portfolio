@@ -20,7 +20,7 @@ export default function Experience() {
     <section className="section exp-section" id="experience" ref={sectionRef}>
       <div className="container">
         <div className="section-header reveal">
-          <span className="section-tag">// experience</span>
+          <span className="section-tag">experience</span>
           <h2 className="section-title">Where I&apos;ve Worked</h2>
         </div>
 
@@ -95,7 +95,7 @@ export default function Experience() {
               </div>
               <div className="exp-line exp-line-gap">
                 <span className="line-num">5</span>
-                <span className="syn-comment">/** responsibilities */</span>
+                <span className="syn-comment"> responsibilities </span>
               </div>
               <ul className="exp-bullets">
                 {item.points.map((pt, j) => (
@@ -107,7 +107,7 @@ export default function Experience() {
               </ul>
               <div className="exp-line exp-line-gap">
                 <span className="line-num">{6 + item.points.length}</span>
-                <span className="syn-comment">// stack</span>
+                <span className="syn-comment">stack</span>
               </div>
               <div className="exp-line">
                 <span className="line-num">{7 + item.points.length}</span>

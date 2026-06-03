@@ -38,7 +38,7 @@ export default function Projects() {
     <section className="section projects-section" id="projects" ref={sectionRef}>
       <div className="container">
         <div className="section-header reveal">
-          <span className="section-tag">// projects</span>
+          <span className="section-tag">projects</span>
           <h2 className="section-title">Things I've Built</h2>
         </div>
 

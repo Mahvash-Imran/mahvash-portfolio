@@ -65,7 +65,7 @@ export default function Skills() {
     <section className="section skills-section" id="skills" ref={sectionRef}>
       <div className="container">
         <div className="section-header reveal">
-          <span className="section-tag">// skills</span>
+          <span className="section-tag">skills</span>
           <h2 className="section-title">Tech Stack</h2>
         </div>
 

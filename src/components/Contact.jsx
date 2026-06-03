@@ -32,7 +32,7 @@ export default function Contact() {
     <section className="section contact-section" id="contact" ref={sectionRef}>
       <div className="container">
         <div className="section-header reveal">
-          <span className="section-tag">// contact</span>
+          <span className="section-tag">contact</span>
           <h2 className="section-title">Get In Touch</h2>
         </div>
 

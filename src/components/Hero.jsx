@@ -16,7 +16,7 @@ export default function Hero() {
 
           <div className="editor-body">
             <p className="code-line hero-reveal hero-badge">
-              <span className="syn-comment">// {personal.availableFor.join(' · ')}</span>
+              <span className="syn-comment">{personal.availableFor.join(' · ')}</span>
             </p>
 
             <h1 className="hero-name hero-reveal">
@@ -39,9 +39,9 @@ export default function Hero() {
 
             <div className="hero-meta hero-reveal">
               <span className="meta-item">
-                <span className="syn-comment">/* </span>
+                <span className="syn-comment"> </span>
                 {personal.location}
-                <span className="syn-comment"> · GIKI · {personal.gpa} GPA */</span>
+                <span className="syn-comment"> · GIKI · {personal.gpa} GPA </span>
               </span>
             </div>
 
