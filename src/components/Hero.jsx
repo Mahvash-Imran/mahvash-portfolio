@@ -72,7 +72,7 @@ export default function Hero() {
             <div className="hero-stats hero-reveal">
               {[
                 { num: '7+', label: 'projects' },
-                { num: '3.62', label: 'gpa' },
+                { num: '3.56', label: 'gpa' },
                 { num: '4+', label: 'internships' },
                 { num: '5+', label: 'certificates' },
               ].map(s => (
