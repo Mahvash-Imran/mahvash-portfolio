@@ -4,22 +4,28 @@
   left: 0;
   right: 0;
   z-index: 100;
+  pointer-events: none;
 }
 
+.vscode-chrome > * {
+  pointer-events: auto;
+}
+
+/* Title bar */
 .titlebar {
-  height: 30px;
+  height: var(--titlebar-h);
   background: var(--titlebar);
   border-bottom: 1px solid var(--border);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 460px) 1fr;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 10px;
   gap: 12px;
 }
 
 .window-controls {
   display: flex;
   gap: 8px;
-  flex-shrink: 0;
 }
 
 .win-btn {
@@ -32,22 +38,54 @@
 .win-btn.min { background: #febc2e; }
 .win-btn.max { background: #28c840; }
 
-.titlebar-label {
-  flex: 1;
-  text-align: center;
+/* Command center: the search box in the middle of VS Code's title bar */
+.command-center {
+  grid-column: 2;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  min-width: 0;
+  background: var(--command-center-bg);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--text2);
   font-family: var(--font-ui);
   font-size: 12px;
-  color: var(--text2);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.command-center:hover {
+  background: var(--command-center-hover);
+  color: var(--text);
+}
+
+.command-center-label {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.command-center-keys {
+  display: inline-flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.command-center-keys kbd {
+  font-size: 10px;
+  line-height: 14px;
+}
+
 .titlebar-actions {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
 }
 
 .theme-toggle {
@@ -64,40 +102,116 @@
   color: var(--text);
 }
 
-.menubar {
-  height: 30px;
-  background: var(--bg2);
-  border-bottom: 1px solid var(--border);
+/* Tab strip */
+.tabstrip {
+  position: fixed;
+  top: var(--titlebar-h);
+  left: var(--side-w);
+  right: 0;
+  height: var(--tabs-h);
   display: flex;
   align-items: stretch;
-  padding: 0 8px;
-  gap: 2px;
+  background: var(--tab-bg);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
 }
 
-.menubar-logo,
-.menubar-item {
-  font-family: var(--font-ui);
-  font-size: 13px;
+.tabstrip::-webkit-scrollbar {
+  display: none;
+}
+
+.tabstrip-empty {
+  align-self: center;
+  padding: 0 14px;
+  font-size: 12px;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+.editor-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--tab-inactive);
+  animation: tabIn 0.18s ease;
+}
+
+.editor-tab.active {
+  background: var(--tab-active);
+}
+
+.editor-tab.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--accent);
+}
+
+.editor-tab-open {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 12px;
   background: none;
   border: none;
-  color: var(--text2);
-  padding: 0 12px;
+  color: var(--text3);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.1s;
 }
 
-.menubar-logo {
+.editor-tab.active .editor-tab-open {
   color: var(--text);
-  font-weight: 600;
-  margin-right: 4px;
 }
 
-.menubar-item:hover,
-.menubar-logo:hover {
+.editor-tab-close {
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--text2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.editor-tab.active .editor-tab-close,
+.editor-tab:hover .editor-tab-close,
+.editor-tab-close:focus-visible {
+  opacity: 1;
+}
+
+.editor-tab-close:hover {
   background: var(--bg3);
   color: var(--text);
 }
 
+.editor-tab-open:focus-visible,
+.editor-tab-close:focus-visible {
+  outline-offset: -2px;
+}
+
+@keyframes tabIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Hamburger: only on screens where the explorer is a drawer */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -122,34 +236,19 @@
 .hamburger.open span:nth-child(2) { opacity: 0; }
 .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-@media (max-width: 768px) {
+@media (max-width: 1099px) {
   .window-controls { display: none; }
   .hamburger { display: flex; }
+}
 
-  .menubar {
-    position: fixed;
-    top: 30px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 8px;
-    height: auto;
-    transform: translateX(100%);
-    visibility: hidden;
-    transition: transform 0.2s ease, visibility 0s linear 0.2s;
-    background: var(--bg2);
+@media (max-width: 600px) {
+  .titlebar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
-  .menubar.open {
-    transform: translateX(0);
-    visibility: visible;
-    transition: transform 0.2s ease;
-  }
-  .menubar-item,
-  .menubar-logo {
-    text-align: left;
-    padding: 12px 16px;
-    width: 100%;
-  }
+  .command-center-keys { display: none; }
+  .editor-tab-close { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor-tab { animation: none; }
 }

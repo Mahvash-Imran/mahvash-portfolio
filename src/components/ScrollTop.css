@@ -1,6 +1,6 @@
 .scroll-top {
   position: fixed;
-  bottom: 30px;
+  bottom: calc(var(--status-h) + 12px);
   right: 16px;
   width: 36px;
   height: 36px;
@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 95;
+  z-index: 90;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s, background 0.15s;

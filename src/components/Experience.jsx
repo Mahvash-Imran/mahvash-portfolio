@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { experience } from '../data/portfolio';
+import { useEditor } from '../context/EditorContext';
 import './Experience.css';
 
 const fileName = company =>
@@ -25,7 +26,7 @@ function Assign({ keyword = 'const', name, value }) {
 export default function Experience() {
   const sectionRef = useRef(null);
   const tabRefs = useRef([]);
-  const [active, setActive] = useState(0);
+  const { expIndex: active, setExpIndex: setActive } = useEditor();
   const item = experience[active];
 
   useEffect(() => {

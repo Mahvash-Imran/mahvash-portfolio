@@ -11,6 +11,17 @@
   --radius: 0;
   --radius-sm: 0;
   --transition: 0.15s ease;
+
+  /* Editor chrome layout */
+  --titlebar-h: 35px;
+  --tabs-h: 35px;
+  --status-h: 22px;
+  --activity-w: 48px;
+  --side-w: 0px;
+}
+
+@media (min-width: 1100px) {
+  :root { --side-w: 268px; }
 }
 
 /* VS Code Dark+ */
@@ -45,6 +56,23 @@
   --statusbar-text: #ffffff;
   --shadow: rgba(0, 0, 0, 0.45);
   --selection: #264f78;
+  --tab-inactive: #2d2d2d;
+  --activity-bg: #333333;
+  --activity-icon: #858585;
+  --activity-icon-active: #ffffff;
+  --list-hover: #2a2d2e;
+  --list-active: #37373d;
+  --list-active-text: #ffffff;
+  --link: #3794ff;
+  --command-center-bg: #2a2a2a;
+  --command-center-hover: #353535;
+  --palette-bg: #252526;
+  --terminal-bg: #1e1e1e;
+  --terminal-text: #cccccc;
+  --terminal-green: #23d18b;
+  --terminal-blue: #3b8eea;
+  --terminal-yellow: #e5e510;
+  --terminal-red: #f14c4c;
 }
 
 /* VS Code Light+ */
@@ -79,6 +107,23 @@
   --statusbar-text: #ffffff;
   --shadow: rgba(0, 0, 0, 0.12);
   --selection: #add6ff;
+  --tab-inactive: #ececec;
+  --activity-bg: #f8f8f8;
+  --activity-icon: #616161;
+  --activity-icon-active: #1f1f1f;
+  --list-hover: #e8e8e8;
+  --list-active: #dfe7f5;
+  --list-active-text: #1e1e1e;
+  --link: #005fb8;
+  --command-center-bg: #f2f2f2;
+  --command-center-hover: #e6e6e6;
+  --palette-bg: #f8f8f8;
+  --terminal-bg: #ffffff;
+  --terminal-text: #333333;
+  --terminal-green: #00804d;
+  --terminal-blue: #0451a5;
+  --terminal-yellow: #795e26;
+  --terminal-red: #cd3131;
 }
 
 html { scroll-behavior: smooth; }
@@ -131,6 +176,18 @@ h1, h2, h3, h4 {
   border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .app-shell {
   min-height: 100vh;
