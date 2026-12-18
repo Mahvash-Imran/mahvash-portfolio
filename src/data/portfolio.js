@@ -28,8 +28,8 @@ export const experience = [
     company: "Polytechnique Montréal",
     period: "Aug 2026 – Oct 2026",
     type: "Research Internship",
+    meta: "Supervisor: Prof. Jinghui Cheng · Project: UX Design for and with AI",
     points: [
-      "Supervisor: Prof. Jinghui Cheng · Project: User Experience (UX) Design for and with AI",
       "Designed the UI/UX of a mixed reality application giving UI/UX designers a structured, spatial workspace: user flows, interaction design and high-fidelity Figma prototypes",
       "Implemented the application's frontend used in the research study",
     ],
@@ -40,8 +40,8 @@ export const experience = [
     company: "NUST MachVis Lab",
     period: "Jul 2026 – Aug 2026",
     type: "Research Internship",
+    meta: "Project: TALASH, an AI-powered system for evaluating academic job candidates",
     points: [
-      "Project: TALASH, an AI-powered system for evaluating academic job candidates",
       "Built a multi-module evaluation pipeline (CV pre-processing, education profile enrichment, research profile analysis, job-skill alignment) presented through a web dashboard",
       "Developed an LLM-based ranking agent (Groq SDK with web search) that classifies university tiers into structured JSON",
       "Integrated open scholarly sources (CORE, Semantic Scholar, CrossRef) as free alternatives to paywalled databases (Scopus, Web of Science, QS/THE)",

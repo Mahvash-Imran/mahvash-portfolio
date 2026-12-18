@@ -2,8 +2,8 @@
   position: fixed;
   bottom: 30px;
   right: 16px;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   background: var(--surface2);
   border: 1px solid var(--border);
   color: var(--text);
