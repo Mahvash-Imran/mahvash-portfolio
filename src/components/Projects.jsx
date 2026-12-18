@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { projects } from '../data/portfolio';
 import './Projects.css';
 
-const FILTERS = ['All', 'AI/ML', 'Full Stack', 'Web', 'Systems'];
+const FILTERS = ['All', ...new Set(projects.map(p => p.category))];
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
@@ -12,26 +12,16 @@ export default function Projects() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
-    const els = sectionRef.current?.querySelectorAll('.reveal');
-    els?.forEach(el => observer.observe(el));
+    sectionRef.current?.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
     return () => observer.disconnect();
-  }, [filter]);
-
-  useEffect(() => {
-    setTimeout(() => {
-      const observer = new IntersectionObserver(
-        entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-        { threshold: 0.05 }
-      );
-      sectionRef.current?.querySelectorAll('.reveal').forEach(el => {
-        el.classList.remove('visible');
-        observer.observe(el);
-      });
-      return () => observer.disconnect();
-    }, 50);
   }, [filter]);
 
   return (
@@ -42,14 +32,19 @@ export default function Projects() {
           <h2 className="section-title">Things I've Built</h2>
         </div>
 
-        <div className="filter-bar reveal">
+        <div className="filter-bar reveal" role="group" aria-label="Filter projects by category">
           {FILTERS.map(f => (
             <button
               key={f}
+              type="button"
+              aria-pressed={filter === f}
               className={`filter-btn hoverable ${filter === f ? 'active' : ''}`}
               onClick={() => setFilter(f)}
             >
               {f}
+              <span className="filter-count">
+                {f === 'All' ? projects.length : projects.filter(p => p.category === f).length}
+              </span>
             </button>
           ))}
         </div>
@@ -59,7 +54,7 @@ export default function Projects() {
             <article
               key={proj.name}
               className="project-card reveal hoverable"
-              style={{ transitionDelay: `${i * 0.08}s` }}
+              style={{ transitionDelay: `${Math.min(i, 5) * 0.06}s` }}
             >
               <span className="proj-category">{proj.category}</span>
               <h3 className="proj-name">{proj.name}</h3>

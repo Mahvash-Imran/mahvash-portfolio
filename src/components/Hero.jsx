@@ -1,5 +1,17 @@
-import { personal } from '../data/portfolio';
+import { personal, projects, experience, certifications } from '../data/portfolio';
 import './Hero.css';
+
+const stats = [
+  { num: String(projects.length), label: 'projects' },
+  { num: personal.gpa.split('/')[0].trim(), label: 'cgpa' },
+  { num: String(experience.length), label: 'internships' },
+  { num: String(certifications.length), label: 'certificates' },
+];
+
+const scrollToProjects = e => {
+  e.preventDefault();
+  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+};
 
 export default function Hero() {
   return (
@@ -8,7 +20,7 @@ export default function Hero() {
         <div className="editor-window">
           <div className="editor-tabs">
             <div className="tab active">
-              <span className="tab-icon">◆</span>
+              <span className="tab-icon" aria-hidden="true">◆</span>
               about.md
             </div>
             <div className="tab inactive">portfolio.json</div>
@@ -16,14 +28,14 @@ export default function Hero() {
 
           <div className="editor-body">
             <p className="code-line hero-reveal hero-badge">
-              <span className="syn-comment">{personal.availableFor.join(' · ')}</span>
+              <span className="syn-comment">{'// '}{personal.availableFor.join(' · ')}</span>
             </p>
 
             <h1 className="hero-name hero-reveal">
               <span className="syn-keyword">const</span>{' '}
               <span className="syn-property">name</span>
               <span className="syn-text"> = </span>
-              <span className="syn-string">&quot;Mahvash Imran&quot;</span>
+              <span className="syn-string">&quot;{personal.name}&quot;</span>
               <span className="syn-text">;</span>
             </h1>
 
@@ -31,29 +43,26 @@ export default function Hero() {
               <span className="syn-keyword">const</span>{' '}
               <span className="syn-property">role</span>
               <span className="syn-text"> = </span>
-              <span className="syn-string">&quot;Software Engineer&quot;</span>
+              <span className="syn-string">&quot;{personal.title}&quot;</span>
               <span className="syn-text">;</span>
             </p>
 
             <p className="hero-bio hero-reveal">{personal.bio}</p>
 
+            {personal.researchInterests && (
+              <p className="hero-research hero-reveal">
+                <span className="hero-research-label syn-comment">{'// '}research interests</span>
+                <span className="hero-research-text">{personal.researchInterests}</span>
+              </p>
+            )}
+
             <div className="hero-meta hero-reveal">
-              <span className="meta-item">
-                <span className="syn-comment"> </span>
-                {personal.location}
-                <span className="syn-comment"> · GIKI · {personal.gpa} CGPA </span>
-              </span>
+              {personal.location}
+              <span className="syn-comment"> · GIKI · {personal.gpa} CGPA</span>
             </div>
 
             <div className="hero-actions hero-reveal">
-              <a
-                href="#projects"
-                className="vscode-btn vscode-btn-primary hoverable"
-                onClick={e => {
-                  e.preventDefault();
-                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
+              <a href="#projects" className="vscode-btn vscode-btn-primary hoverable" onClick={scrollToProjects}>
                 View Projects
               </a>
               <a
@@ -64,24 +73,27 @@ export default function Hero() {
               >
                 LinkedIn
               </a>
+              <a
+                href={personal.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vscode-btn vscode-btn-secondary hoverable"
+              >
+                GitHub
+              </a>
               <a href={`mailto:${personal.email}`} className="vscode-btn vscode-btn-secondary hoverable">
                 Email
               </a>
             </div>
 
-            <div className="hero-stats hero-reveal">
-              {[
-                { num: '8', label: 'projects' },
-                { num: '3.57', label: 'cgpa' },
-                { num: '6', label: 'internships' },
-                { num: '5+', label: 'certificates' },
-              ].map(s => (
+            <dl className="hero-stats hero-reveal">
+              {stats.map(s => (
                 <div key={s.label} className="stat-item">
-                  <span className="stat-num syn-number">{s.num}</span>
-                  <span className="stat-label syn-comment">{s.label}</span>
+                  <dt className="stat-label syn-comment">{s.label}</dt>
+                  <dd className="stat-num syn-number">{s.num}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </div>

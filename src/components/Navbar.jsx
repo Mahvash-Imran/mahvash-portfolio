@@ -16,8 +16,15 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    const onKey = e => { if (e.key === 'Escape') setMenuOpen(false); };
+    if (menuOpen) window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
   }, [menuOpen]);
+
+  const nextTheme = theme === 'light' ? 'Dark+' : 'Light+';
 
   return (
     <header className="vscode-chrome">
@@ -33,22 +40,25 @@ export default function Navbar() {
             type="button"
             className="theme-toggle"
             onClick={toggleTheme}
-            aria-label={theme === 'light' ? 'Dark+' : 'Light+'}
-            title={theme === 'light' ? 'Switch to Dark+' : 'Switch to Light+'}
+            aria-label={`Switch to ${nextTheme} theme`}
+            title={`Switch to ${nextTheme} theme`}
           >
-            {theme === 'light' ? 'Dark+' : 'Light+'}
+            {nextTheme}
           </button>
           <button
+            type="button"
             className={`hamburger ${menuOpen ? 'open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
           >
             <span /><span /><span />
           </button>
         </div>
       </div>
 
-      <nav className={`menubar ${menuOpen ? 'open' : ''}`}>
+      <nav id="site-menu" className={`menubar ${menuOpen ? 'open' : ''}`} aria-label="Sections">
         <button type="button" className="menubar-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           Explorer
         </button>
