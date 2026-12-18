@@ -1,5 +1,12 @@
+import { TypeAnimation } from 'react-type-animation';
 import { personal, projects, experience, certifications } from '../data/portfolio';
+import { useEditor } from '../context/EditorContext';
+import { isMac, prefersReducedMotion } from '../editor/files';
 import './Hero.css';
+
+// Roles the hero cycles through; the first one is what screen readers and
+// reduced-motion users see.
+const ROLES = [personal.title, 'HCI & UX Researcher', 'AI Developer', 'Full-Stack Builder'];
 
 const stats = [
   { num: String(projects.length), label: 'projects' },
@@ -14,18 +21,13 @@ const scrollToProjects = e => {
 };
 
 export default function Hero() {
+  const { setPaletteOpen, setTerminalOpen } = useEditor();
+  const animate = !prefersReducedMotion();
+
   return (
     <section className="hero" id="about">
       <div className="hero-wrap">
         <div className="editor-window">
-          <div className="editor-tabs">
-            <div className="tab active">
-              <span className="tab-icon" aria-hidden="true">◆</span>
-              about.md
-            </div>
-            <div className="tab inactive">portfolio.json</div>
-          </div>
-
           <div className="editor-body">
             <p className="code-line hero-reveal hero-badge">
               <span className="syn-comment">{'// '}{personal.availableFor.join(' · ')}</span>
@@ -43,7 +45,26 @@ export default function Hero() {
               <span className="syn-keyword">const</span>{' '}
               <span className="syn-property">role</span>
               <span className="syn-text"> = </span>
-              <span className="syn-string">&quot;{personal.title}&quot;</span>
+              {animate ? (
+                <>
+                  <span className="sr-only">&quot;{personal.title}&quot;</span>
+                  <span className="syn-string" aria-hidden="true">
+                    &quot;
+                    <TypeAnimation
+                      sequence={ROLES.flatMap(r => [r, 2200])}
+                      wrapper="span"
+                      speed={55}
+                      deletionSpeed={70}
+                      repeat={Infinity}
+                      cursor={false}
+                    />
+                    <span className="type-caret" />
+                    &quot;
+                  </span>
+                </>
+              ) : (
+                <span className="syn-string">&quot;{personal.title}&quot;</span>
+              )}
               <span className="syn-text">;</span>
             </p>
 
@@ -85,6 +106,16 @@ export default function Hero() {
                 Email
               </a>
             </div>
+
+            <p className="hero-hint hero-reveal">
+              <span className="syn-comment">{'// '}this site is an editor.</span>{' '}
+              <button type="button" className="hint-btn" onClick={() => setPaletteOpen(true)}>
+                <kbd>{isMac() ? '⌘' : 'Ctrl'}</kbd><kbd>K</kbd> search
+              </button>
+              <button type="button" className="hint-btn" onClick={() => setTerminalOpen(true)}>
+                <kbd>&gt;_</kbd> open terminal
+              </button>
+            </p>
 
             <dl className="hero-stats hero-reveal">
               {stats.map(s => (

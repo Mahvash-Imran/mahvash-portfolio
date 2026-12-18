@@ -58,6 +58,21 @@
   background: var(--bg3);
 }
 
+.project-card.flash {
+  animation: cardFlash 2.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes cardFlash {
+  0%, 60% { outline: 2px solid var(--accent); background: var(--accent-dim); }
+  100% { outline: 1px solid var(--border); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card.flash { animation: none; outline: 2px solid var(--accent); }
+}
+
 .proj-category {
   font-family: var(--font-mono);
   font-size: 11px;

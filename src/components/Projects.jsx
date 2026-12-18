@@ -1,12 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects } from '../data/portfolio';
+import { useEditor } from '../context/EditorContext';
+import { slug, prefersReducedMotion } from '../editor/files';
 import './Projects.css';
 
 const FILTERS = ['All', ...new Set(projects.map(p => p.category))];
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
+  const [flashId, setFlashId] = useState(null);
   const sectionRef = useRef(null);
+  const { highlight } = useEditor();
+
+  // Opening a project from the explorer or palette: show all, scroll to the card, flash it.
+  useEffect(() => {
+    if (!highlight) return undefined;
+    setFilter('All');
+    setFlashId(highlight.id);
+    const t1 = setTimeout(() => {
+      const card = document.getElementById(highlight.id);
+      if (!card) return;
+      card.classList.add('visible');
+      card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+    }, 30);
+    const t2 = setTimeout(() => setFlashId(null), 2400);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [highlight]);
 
   const filtered = filter === 'All' ? projects : projects.filter(p => p.category === filter);
 
@@ -53,7 +72,8 @@ export default function Projects() {
           {filtered.map((proj, i) => (
             <article
               key={proj.name}
-              className="project-card reveal hoverable"
+              id={`project-${slug(proj.name)}`}
+              className={`project-card reveal hoverable ${flashId === `project-${slug(proj.name)}` ? 'flash' : ''}`}
               style={{ transitionDelay: `${Math.min(i, 5) * 0.06}s` }}
             >
               <span className="proj-category">{proj.category}</span>

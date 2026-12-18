@@ -1,7 +1,25 @@
-.App {
-  padding-bottom: 22px;
+.editor-area {
+  margin-left: var(--side-w);
+  padding-top: calc(var(--titlebar-h) + var(--tabs-h));
+  padding-bottom: var(--status-h);
 }
 
-main > section:last-of-type {
-  margin-bottom: 0;
+.editor-area > section {
+  scroll-margin-top: calc(var(--titlebar-h) + var(--tabs-h) - 40px);
+}
+
+.skip-link {
+  position: fixed;
+  top: 4px;
+  left: 4px;
+  z-index: 300;
+  padding: 6px 12px;
+  background: var(--accent);
+  color: var(--btn-on-accent);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }

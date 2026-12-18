@@ -3,29 +3,56 @@
   bottom: 0;
   left: 0;
   right: 0;
-  height: 22px;
+  height: var(--status-h);
   background: var(--statusbar);
   color: var(--statusbar-text);
   font-family: var(--font-ui);
   font-size: 12px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  padding: 0 10px;
-  z-index: 90;
+  padding: 0 4px;
+  z-index: 130;
 }
 
 .statusbar-left,
 .statusbar-right {
   display: flex;
-  gap: 16px;
+  align-items: stretch;
+  min-width: 0;
 }
 
 .status-item {
-  opacity: 0.95;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
   white-space: nowrap;
 }
 
+.status-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.status-btn:hover,
+.status-btn[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.status-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.status-keys {
+  opacity: 0.8;
+  margin-left: 2px;
+}
+
 @media (max-width: 600px) {
-  .statusbar-right .status-item:nth-child(2) { display: none; }
+  .status-hide-sm { display: none; }
 }
