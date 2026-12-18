@@ -2,10 +2,11 @@ export const personal = {
   name: "Mahvash Imran",
   title: "Software Engineer",
   tagline: "Building AI-powered tools & human-centered experiences",
-  bio: "Software Engineering student at GIKI with a focus on building reliable, user-centered applications across AI, full-stack, and systems. I combine strong fundamentals in software design with hands-on experience in machine learning, NLP, and modern web development. I aim to deliver thoughtful engineering—from intuitive interfaces to robust backends—that addresses real problems with clarity and care.",
+  bio: "Software Engineering student at GIKI and Mitacs Globalink Research Intern at Polytechnique Montréal, working on UX design for and with AI. I build reliable, user-centered applications across AI, full-stack, and systems, combining strong fundamentals in software design with hands-on experience in machine learning, LLMs, and modern web development.",
+  researchInterests: "Human-computer interaction, UX design for and with AI, mixed reality design tools; human-centered and explainable AI, reliability of LLM-powered software and security systems.",
   location: "Pakistan",
   university: "GIKI, Topi",
-  gpa: "3.56 / 4.0",
+  gpa: "3.57 / 4.0",
   email: "imranmahvash@gmail.com",
   linkedin: "https://linkedin.com/in/mahvash-imran",
   github: "https://github.com/Mahvash-Imran",
@@ -13,22 +14,47 @@ export const personal = {
 };
 
 export const skills = {
-  languages: ["Python", "JavaScript", "C++", "C", "SQL", "MATLAB", "LaTeX"],
+  languages: ["Python", "C++", "C", "JavaScript", "SQL", "MATLAB", "LaTeX"],
   frontend: ["React", "TailwindCSS", "HTML/CSS", "SVG"],
-  backend: ["FastAPI", "PostgreSQL", "Docker", "Node.js"],
-  aiml: ["PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "BERT", "OpenAI API", "SHAP", "LIME"],
-  tools: ["Git/GitHub", "VS Code", "Google Colab", "Vercel", "GCP", "Notion"],
+  backend: ["FastAPI", "PostgreSQL", "SQLite", "NumPy", "Pandas", "Matplotlib", "Docker", "Node.js"],
+  aiml: ["PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "BERT", "LLM Integration (Groq, OpenAI)", "SHAP", "LIME"],
+  tools: ["Figma", "Git/GitHub", "Docker", "GCP", "Vercel", "Google Colab", "VS Code", "Notion"],
   soft: ["Analytical Thinking", "Leadership", "Teamwork", "Communication"],
 };
 
 export const experience = [
+  {
+    role: "Mitacs Globalink Research Intern",
+    company: "Polytechnique Montréal",
+    period: "Aug 2026 – Oct 2026",
+    type: "Research Internship",
+    points: [
+      "Supervisor: Prof. Jinghui Cheng · Project: User Experience (UX) Design for and with AI",
+      "Designed the UI/UX of a mixed reality application giving UI/UX designers a structured, spatial workspace: user flows, interaction design and high-fidelity Figma prototypes",
+      "Implemented the application's frontend used in the research study",
+    ],
+    tags: ["Mixed Reality", "HCI", "UI/UX", "Figma", "Frontend"],
+  },
+  {
+    role: "Artificial Intelligence Intern",
+    company: "NUST MachVis Lab",
+    period: "Jul 2026 – Aug 2026",
+    type: "Research Internship",
+    points: [
+      "Project: TALASH, an AI-powered system for evaluating academic job candidates",
+      "Built a multi-module evaluation pipeline (CV pre-processing, education profile enrichment, research profile analysis, job-skill alignment) presented through a web dashboard",
+      "Developed an LLM-based ranking agent (Groq SDK with web search) that classifies university tiers into structured JSON",
+      "Integrated open scholarly sources (CORE, Semantic Scholar, CrossRef) as free alternatives to paywalled databases (Scopus, Web of Science, QS/THE)",
+    ],
+    tags: ["Python", "LLMs", "Groq", "Pipelines", "Web Dashboard"],
+  },
   {
     role: "DBMS Intern",
     company: "Certura",
     period: "Aug 2025",
     type: "Internship",
     points: [
-      "Designed e-commerce database tables with proper entity relationships",
+      "Designed relational schemas and reports for an e-commerce system (MySQL)",
       "Generated meaningful reports by extracting and combining data",
       "Exported data to .sql/.csv using SQLite/MySQL connectors",
     ],
@@ -40,8 +66,8 @@ export const experience = [
     period: "Feb 2025",
     type: "Contract",
     points: [
-      "Designed and enhanced interfaces for improved accessibility and user flow",
-      "Worked closely with developers for seamless design–code integration",
+      "Redesigned interfaces for accessibility and user flow",
+      "Worked with developers on design-to-code handoff",
       "Improved visual consistency across the platform",
     ],
     tags: ["UI/UX", "Accessibility", "Design Systems"],
@@ -77,7 +103,7 @@ export const projects = [
     name: "BehterCV",
     subtitle: "AI Resume Reviewer & Generator",
     description:
-      "An AI-driven system that analyzes resumes, assesses skill relevance, and generates personalized improvement suggestions. Features SHAP/LIME explainability for transparent, trustworthy AI feedback.",
+      "An AI system that analyzes resumes, assesses skill relevance, and generates personalized suggestions. Uses SHAP and LIME to explain model decisions so recommendations are transparent and trustworthy.",
     tags: ["Python", "BERT", "TF-IDF", "Random Forest", "Q-Learning", "SHAP", "LIME"],
     category: "AI/ML",
     github: "https://github.com/Mahvash-Imran",
@@ -107,6 +133,15 @@ export const projects = [
       "A cloud-based document management system with authentication, grading, notifications, and offline access. Accompanied by a full SRS document.",
     tags: ["HTML", "CSS", "JavaScript", "PostgreSQL"],
     category: "Web",
+    github: "https://github.com/Mahvash-Imran",
+  },
+  {
+    name: "Voice-to-SQL",
+    subtitle: "Query Generator",
+    description:
+      "A voice-driven assistant that turns natural-language questions into SQL and shows the results in live dashboards.",
+    tags: ["React", "D3.js", "FastAPI", "PostgreSQL", "Whisper", "GPT", "Docker"],
+    category: "AI/ML",
     github: "https://github.com/Mahvash-Imran",
   },
   {
@@ -143,12 +178,14 @@ export const certifications = [
   { name: "Capstone: Retrieving, Processing & Visualizing Data with Python", issuer: "University of Michigan / Coursera", color: "#BDD2A6" },
   { name: "AI for Everyone", issuer: "DeepLearning.AI / Coursera", color: "#B9BEA5" },
   { name: "Getting Started with Git and GitHub", issuer: "IBM / Coursera", color: "#A7AAA4" },
-  { name: "Developing Frontend Apps with React", issuer: "IBM / Coursera", color: "#9899A6" },
+  { name: "Create High-Fidelity Designs and Prototypes in Figma", issuer: "Google / Coursera", color: "#9899A6" },
+  { name: "Developing Frontend Apps with React", issuer: "IBM / Coursera", color: "#A99AB0" },
 ];
 
 export const achievements = [
-  { title: "Top 5 in Faculty", detail: "Ranked among top 5 students out of 45 based on CGPA" },
-  { title: "Dean's Honor List", detail: "Recognized 3 out of 4 semesters at GIKI" },
+  { title: "Mitacs Globalink Research Internship Award", detail: "Competitive, fully funded 10-week research placement in Canada · 2026" },
+  { title: "Applied AI on AWS — Indus AI Week", detail: "Selected participant; nominated by GIKI on merit for training in cloud-native AI architectures · 2026" },
+  { title: "Dean's Honor List", detail: "Four semesters at GIKI, including highest GPA in first semester" },
   { title: "A-Levels Top 3", detail: "Ranked in top 3 in A-Levels at BeaconHouse College" },
   { title: "Head — ACM GIKI", detail: "Head Member, Association for Computing Machinery" },
   { title: "Head — Project Topi", detail: "Community service society leadership" },
@@ -160,8 +197,8 @@ export const education = [
     degree: "B.S. Software Engineering",
     institution: "Ghulam Ishaq Khan Institute (GIKI)",
     period: "Sept 2023 — Present",
-    detail: "GPA: 3.62 / 4.0 · Topi, Swabi",
-    courses: ["Machine Learning", "Deep Learning", "NLP", "DBMS", "Cloud Computing", "HCI & UI/UX", "DSA", "OS"],
+    detail: "CGPA: 3.57 / 4.0 · Topi, Swabi",
+    courses: ["Machine Learning", "Deep Learning", "HCI & UI/UX", "Data Structures & Algorithms", "Database Management Systems", "Software Design & Architecture", "Software Requirements Engineering", "Software Quality Assurance", "Parallel & Distributed Computing", "Software Construction & Development", "Advanced Linear Algebra & Calculus", "Scientific Communication"],
   },
   {
     degree: "Cambridge A-Levels",
